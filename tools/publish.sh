@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build and publish each channel whose mods moved since its last release.
-#   mainline: a dated release, marked Latest; the newest 10 are kept
+#   mainline: each mod's newest version tag; a dated release, marked Latest,
+#             the newest 10 kept; skipped until a mod has a version tag
 #   dev:      one prerelease tagged dev, replaced on each build
 # Env: CHANNEL (both|mainline|dev), FORCE (true|false), GH_TOKEN, SECRETS_JSON.
 set -euo pipefail
@@ -18,6 +19,10 @@ fingerprint_of() {  # the fingerprint in a release's notes; no argument = Latest
 
 for ch in $channels; do
   now=$(python3 build.py --channel "$ch" --check)
+  if [ "$now" = none ]; then
+    echo "$ch: no mod has a release yet"
+    continue
+  fi
   if [ "$ch" = mainline ]; then prev=$(fingerprint_of); else prev=$(fingerprint_of dev); fi
   if [ "$now" = "$prev" ] && [ "${FORCE:-false}" != true ]; then
     echo "$ch: no mod changed since the last release"

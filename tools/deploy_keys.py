@@ -33,7 +33,8 @@ def main():
         manifest = json.load(fh)
     owner, name = manifest['owner'], manifest['name']
     bundle = '%s/%s' % (owner, name)
-    repos = sys.argv[1:] or [m['repo'] for m in manifest['mods']]
+    # Included mods by other authors are public and read anonymously.
+    repos = sys.argv[1:] or [m['repo'] for m in manifest['mods'] if 'ref' not in m]
     title = '%s build (read-only)' % name
     keygen = shutil.which('ssh-keygen')
     if not keygen:

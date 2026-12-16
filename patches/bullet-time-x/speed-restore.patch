@@ -1,0 +1,18 @@
+diff --git a/zscripts/handlers/BulletTime.zs b/zscripts/handlers/BulletTime.zs
+index 201ae93..01d4ef4 100644
+--- a/zscripts/handlers/BulletTime.zs
++++ b/zscripts/handlers/BulletTime.zs
+@@ -1091,7 +1091,12 @@ class BulletTime : EventHandler
+ 			// apply slow when new or restore speed when bullet time ends
+ 			if (createNewPlayerInfo || !applySlow)
+ 			{
+-				doomPlayer.speed = applySlow ? doomPlayer.speed / btPlayerMovementMultiplier : btItemData.actorInfo.lastSpeed * btPlayerMovementMultiplier;
++				// A restore with nothing recorded leaves Speed alone: lastSpeed is 0.0
++				// on a fresh record, and 0 * multiplier is a player who cannot walk.
++				if (applySlow)
++					doomPlayer.speed = doomPlayer.speed / btPlayerMovementMultiplier;
++				else if (btItemData.actorInfo.lastSpeed > 0)
++					doomPlayer.speed = btItemData.actorInfo.lastSpeed * btPlayerMovementMultiplier;
+ 				doomPlayer.vel = applySlow ? doomPlayer.vel / btPlayerMovementMultiplier : btItemData.actorInfo.lastVel * btPlayerMovementMultiplier;
+ 				doomPlayer.viewBob = applySlow ? doomPlayer.viewBob / btPlayerMovementMultiplier : doomPlayer.viewBob * btPlayerMovementMultiplier;
+ 

@@ -4,6 +4,13 @@
   "dev_branch": "develop",
   "mods": [
     {"repo": "pbwallblood",           "pk3": "pbwallblood.pk3",         "title": "PB Wall Blood"},
+    {"repo": "bullet-time-x",         "pk3": "bullet-time-x.pk3",       "title": "Bullet Time X",
+     "owner": "xortt", "ref": "da5174b1c0aba19a22e2654977b1c29f2cbd1459",
+     "skip": ["README.md", ".touch", ".gitignore"],
+     "patches": ["patches/bullet-time-x/speed-restore.patch"],
+     "credit": "Bullet Time X v1.3.1 by xortt, https://github.com/xortt/bullet-time-x",
+     "license": "CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/",
+     "changes": "zscripts/handlers/BulletTime.zs, a speed restore with no recorded speed leaves the player's Speed as it is, so the player keeps walking after bullet time"},
     {"repo": "satans_recall",         "pk3": "satans_recall.pk3",       "title": "Satan's Recall"},
     {"repo": "joshs_arcade_doom",     "pk3": "joshs_arcade_doom.pk3",   "title": "Josh's Arcade Doom"},
     {"repo": "arcade_themes",         "pk3": "arcade_themes.pk3",       "title": "Arcade Themes"},

@@ -6,10 +6,10 @@ Doom mods for GZDoom and UZDoom in one download, rebuilt within 30 minutes of an
 
 | Channel | Download | Built from |
 |---|---|---|
-| Mainline | [doom-modpack.zip](https://github.com/joshuathorne/doom-modpack/releases/latest/download/doom-modpack.zip) | each mod's `master` |
-| Dev | [doom-modpack-dev.zip](https://github.com/joshuathorne/doom-modpack/releases/download/dev/doom-modpack-dev.zip) | each mod's `develop`, or `master` where it has none |
+| Mainline | [doom-modpack.zip](https://github.com/joshuathorne/doom-modpack/releases/latest/download/doom-modpack.zip) | each mod's newest release; mods without one are in Dev only |
+| Dev | [doom-modpack-dev.zip](https://github.com/joshuathorne/doom-modpack/releases/download/dev/doom-modpack-dev.zip) | each mod's `develop` branch |
 
-Each zip holds every pk3, `LOAD_ORDER.txt` and `VERSIONS.txt`. Single pk3s are on the [releases page](https://github.com/joshuathorne/doom-modpack/releases).
+Each zip holds every pk3, `LOAD_ORDER.txt`, `VERSIONS.txt` and `CREDITS.txt`. Single pk3s are on the [releases page](https://github.com/joshuathorne/doom-modpack/releases).
 
 ## Install
 
@@ -21,6 +21,7 @@ Each zip holds every pk3, `LOAD_ORDER.txt` and `VERSIONS.txt`. Single pk3s are o
 | pk3 | Adds | Needs |
 |---|---|---|
 | `pbwallblood.pk3` | Project Brutality's wall blood, switched on and fixed | Project Brutality |
+| `bullet-time-x.pk3` | Bullet time; Meteor Smash and Josh's Arcade Doom use it | GZDoom 4.3+ or UZDoom |
 | `satans_recall.pk3` | Instant replay of big kill moments from new camera angles | GZDoom 4.12.2+ or UZDoom; single player |
 | `joshs_arcade_doom.pk3` | Arcade scoring: named hits, a chain multiplier, map grades, best runs | GZDoom 4.12.2+, UZDoom or VKDoom |
 | `arcade_themes.pk3` | Arcade themes for Heretic, Hexen, BlooM, Brutal Wolfenstein, Ashes and Total Chaos | Josh's Arcade Doom |
@@ -35,14 +36,20 @@ Each zip holds every pk3, `LOAD_ORDER.txt` and `VERSIONS.txt`. Single pk3s are o
 | `haptics.pk3` | Gamepad rumble for Project Brutality and its add-ons | UZDoom 5, a gamepad |
 | `scope.pk3` | A live magnified view in rifle sights | UZDoom 5, Project Brutality |
 
+## Credits
+
+[Bullet Time X](https://github.com/xortt/bullet-time-x) v1.3.1 is by xortt, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This pack's build carries one change, `patches/bullet-time-x/speed-restore.patch`: a speed restore with no recorded speed leaves the player's Speed as it is, so the player keeps walking after bullet time.
+
 ## Maintaining
 
 | Task | How |
 |---|---|
+| Release a mod into Mainline | Merge `develop` into `master`, then `gh release create v1.0.0 --target master` in the mod's repo. Version tags read `v1.2.3` or `1.2`. |
 | Add, drop or reorder a mod | Edit `mods.json`; its order is the load order. `dir` names the local folder when it differs from the repo. |
+| Include another author's mod | A `mods.json` entry with `owner`, a pinned commit `ref`, `credit`, `license`, and `patches` and `changes` when it is modified |
 | Give the build access to a private mod | `python tools/deploy_keys.py <repo>` |
 | Build locally | `python build.py --channel mainline --local E:/M.Doom/Addons/CUSTOM --out <dir>` |
 | Publish now | Actions tab, Build mod pack, Run workflow; `force` publishes with no mod changed |
 | Rename the project | Rename the repo on GitHub and `name` in `mods.json`; download names follow `name` |
 
-Each mod repo packs with `python tools/pack.py <src dir> <out.pk3>`. The workflow checks every 30 minutes and publishes a channel when a mod's branch has moved.
+Each mod repo packs with `python tools/pack.py <src dir> <out.pk3>`. The workflow checks every 30 minutes and publishes a channel when a mod's release or `develop` branch has moved.

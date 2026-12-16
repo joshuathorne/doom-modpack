@@ -16,7 +16,7 @@ on:
         default: false
   push:
     branches: [master]
-    paths: [mods.json, build.py, tools/publish.sh, .github/workflows/build.yml]
+    paths: [mods.json, build.py, patches/**, tools/publish.sh, .github/workflows/build.yml]
   repository_dispatch:
     types: [mod-updated]
 
