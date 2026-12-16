@@ -36,6 +36,14 @@ Each zip holds every pk3, `LOAD_ORDER.txt`, `VERSIONS.txt` and `CREDITS.txt`. Si
 | `haptics.pk3` | Gamepad rumble for Project Brutality and its add-ons | UZDoom 5, a gamepad |
 | `scope.pk3` | A live magnified view in rifle sights | UZDoom 5, Project Brutality |
 
+## Recommended add-ons
+
+Separate downloads that work alongside the pack. Load them anywhere in the order.
+
+| Add-on | Adds | Get it |
+|---|---|---|
+| HitMarkers by Tekkish | Hit and kill markers at the crosshair, with optional hit sounds | [GitHub releases](https://github.com/Tekkish/HitMarkers/releases/latest) |
+
 ## Credits
 
 [Bullet Time X](https://github.com/xortt/bullet-time-x) v1.3.1 is by xortt, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This pack's build carries one change, `patches/bullet-time-x/speed-restore.patch`: a speed restore with no recorded speed leaves the player's Speed as it is, so the player keeps walking after bullet time.
