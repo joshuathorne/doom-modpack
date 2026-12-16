@@ -1,0 +1,52 @@
+name: Build mod pack
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel
+        type: choice
+        options: [both, mainline, dev]
+        default: both
+      force:
+        description: Publish even when no mod changed
+        type: boolean
+        default: false
+  push:
+    branches: [master]
+    paths: [mods.json, build.py, tools/publish.sh, .github/workflows/build.yml]
+  repository_dispatch:
+    types: [mod-updated]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: modpack
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and publish the channels that changed
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ inputs.channel || 'both' }}
+          FORCE: ${{ inputs.force || false }}
+        run: bash tools/publish.sh
+
+      # GitHub turns off schedules in a public repo after 60 days without
+      # activity; re-enabling through the API restarts that count.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/build.yml/enable"

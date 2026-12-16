@@ -1,0 +1,21 @@
+{
+  "name": "doom-modpack",
+  "owner": "joshuathorne",
+  "dev_branch": "develop",
+  "mods": [
+    {"repo": "pbwallblood",           "pk3": "pbwallblood.pk3",         "title": "PB Wall Blood"},
+    {"repo": "satans_recall",         "pk3": "satans_recall.pk3",       "title": "Satan's Recall"},
+    {"repo": "joshs_arcade_doom",     "pk3": "joshs_arcade_doom.pk3",   "title": "Josh's Arcade Doom"},
+    {"repo": "arcade_themes",         "pk3": "arcade_themes.pk3",       "title": "Arcade Themes"},
+    {"repo": "pda",                   "pk3": "pda.pk3",                 "title": "PDA"},
+    {"repo": "parry",                 "pk3": "parry.pk3",               "title": "Parry"},
+    {"repo": "midi_track_controller", "pk3": "MidiTrackController.pk3", "title": "Midi Track Controller", "dir": "MidiTrackController"},
+    {"repo": "thermal",               "pk3": "thermal.pk3",             "title": "Thermal"},
+    {"repo": "cook_grenades",         "pk3": "cook_grenades.pk3",       "title": "Cook Grenades"},
+    {"repo": "meteor_smash",          "pk3": "meteor_smash.pk3",        "title": "Meteor Smash"},
+    {"repo": "pda_themes",            "pk3": "pda_themes.pk3",          "title": "PDA Themes"},
+    {"repo": "elements",              "pk3": "elements.pk3",            "title": "Elements"},
+    {"repo": "haptics",               "pk3": "haptics.pk3",             "title": "Haptics"},
+    {"repo": "scope",                 "pk3": "scope.pk3",               "title": "Scope"}
+  ]
+}
