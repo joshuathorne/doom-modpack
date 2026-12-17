@@ -1,7 +1,7 @@
 """Give the bundle's workflow read access to mod repos.
 
     python tools/deploy_keys.py             # every repo in mods.json
-    python tools/deploy_keys.py elements    # the named repos
+    python tools/deploy_keys.py parry       # the named repos
 
 Per repo: a new ed25519 key pair. The public key becomes a read-only deploy
 key on the mod repo, replacing an older one with the same title; the private

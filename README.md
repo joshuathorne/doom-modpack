@@ -29,12 +29,8 @@ Each zip holds every pk3, `LOAD_ORDER.txt`, `VERSIONS.txt` and `CREDITS.txt`. Si
 | `parry.pk3` | Melee attacks swat monster projectiles back | GZDoom 4.12.2+, UZDoom or VKDoom |
 | `MidiTrackController.pk3` | Music on a key, or a random song each map | GZDoom 4.12.2+, UZDoom or VKDoom |
 | `thermal.pk3` | Thermal vision | GZDoom 4.12.2+ or UZDoom |
-| `cook_grenades.pk3` | Hold the throw to cook a grenade, with a fuse countdown | UZDoom 5, Project Brutality |
 | `meteor_smash.pk3` | An air slam that cracks the floor and throws a shockwave | Project Brutality; Bullet Time X for slow motion |
 | `pda_themes.pk3` | PDA themes for Heretic, Hexen, BlooM, Brutal Wolfenstein and Ashes | PDA |
-| `elements.pk3` | Toxic gas, frost and electricity | GZDoom 4.12.2+; Project Brutality for acid rounds and barrels |
-| `haptics.pk3` | Gamepad rumble for Project Brutality and its add-ons | UZDoom 5, a gamepad |
-| `scope.pk3` | A live magnified view in rifle sights | UZDoom 5, Project Brutality |
 
 ## Recommended add-ons
 
